@@ -41,7 +41,7 @@ export default function Privacidade() {
           <Bloco titulo="O que coletamos">
             <p>
               <strong>Quase nada.</strong> O site não tem cadastro nem login, não guarda dados em banco de dados e não
-              usa cookies próprios nem ferramentas de rastreamento ou publicidade.
+              usa cookies nem ferramentas de publicidade.
             </p>
             <p>
               O <strong>formulário de contato não envia nada para um servidor nosso</strong>. Ele apenas monta a sua
@@ -56,6 +56,11 @@ export default function Privacidade() {
               <li>
                 <strong>Vercel</strong> (hospedagem): registra dados técnicos de acesso, como endereço IP e navegador,
                 para segurança e funcionamento do site.
+              </li>
+              <li>
+                <strong>Vercel Web Analytics</strong> (estatísticas de visitas): conta quantas pessoas visitam o site e
+                quais páginas e origens são mais comuns, de forma agregada e anônima, sem cookies e sem identificar quem
+                você é.
               </li>
               <li>
                 <strong>OpenStreetMap</strong>: fornece as imagens do mapa de apiários.

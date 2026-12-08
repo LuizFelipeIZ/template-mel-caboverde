@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Young_Serif } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE } from "../src/content";
 
@@ -60,7 +61,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${youngSerif.variable} ${dmSans.variable} antialiased`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Contagem de visitas sem cookies (Vercel Web Analytics) */}
+        <Analytics />
+      </body>
     </html>
   );
 }
