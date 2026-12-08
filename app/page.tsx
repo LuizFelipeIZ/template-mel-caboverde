@@ -6,12 +6,11 @@ import VideoInstitucional from "../src/components/VideoInstitucional";
 import MapaInterativo from "../src/components/MapaInterativo";
 import FormContato from "../src/components/FormContato";
 import Logo from "../src/components/Logo";
+import { Abelha, Colmeia, FLORADA_ILUSTRACAO, Paisagem } from "../src/components/Ilustracoes";
 import { CONTATO, FLORACOES, NAV, PRODUTORES, whatsappLink } from "../src/content";
 
 const IMG = {
   hero: "https://images.unsplash.com/photo-1498936178812-4b2e558d2937?q=80&w=2070&auto=format&fit=crop",
-  pasto: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?q=80&w=1000&auto=format&fit=crop",
-  pegador: "https://images.unsplash.com/photo-1625600243103-1dc6824c6c8a?q=80&w=700&auto=format&fit=crop",
 };
 
 /* ───────────── Pequenos blocos reutilizáveis ───────────── */
@@ -77,7 +76,12 @@ export default function Home() {
             </g>
           </svg>
 
-          <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pt-32 pb-10 md:px-10 md:pb-14">
+          {/* Paisagem do Sul de Minas em traço: serra, cafezal e apiário */}
+          <Reveal delay={300} className="pointer-events-none absolute inset-x-0 bottom-0 text-mel-claro/35">
+            <Paisagem className="h-auto w-full" />
+          </Reveal>
+
+          <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pt-32 pb-[23vw] md:px-10 lg:pb-[17vw]">
             <p className="font-display mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-[16px] italic text-mel-claro">
               <span className="num not-italic text-[13px] tracking-[0.08em]">21°28′S — 46°23′W</span>
               <Favo className="text-mel-claro/70" />
@@ -186,21 +190,47 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Colagem de fotos */}
-            <div className="relative min-h-[460px] md:min-h-[560px]">
-              <Reveal className="absolute top-0 right-0 w-[78%]">
-                <figure className="overflow-hidden rounded-[6px] border border-fio bg-linho p-2">
-                  <img src={IMG.pasto} alt="Girassóis em flor: parte do pasto apícola" loading="lazy" className="aspect-[4/5] w-full rounded-[3px] object-cover" />
-                  <figcaption className="font-display px-1 pt-2 pb-0.5 text-[14px] italic text-tinta-suave">O pasto apícola: floradas que viram mel.</figcaption>
+            {/* Prancha ilustrada, à moda de história natural */}
+            <div className="relative lg:pt-4">
+              <Reveal>
+                <figure className="fio-duplo relative rounded-[6px] border border-fio bg-linho px-6 pt-7 pb-6 text-terra md:px-10 md:pt-9">
+                  <div className="flex items-baseline justify-between border-b border-fio pb-3">
+                    <span className="rotulo text-ambar">Prancha I</span>
+                    <span className="font-display text-[15px] text-tinta-suave italic">Apis mellifera</span>
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-[1fr_1.15fr] items-end gap-4 md:gap-8">
+                    <div>
+                      <Abelha className="w-full text-tinta" titulo="Ilustração de abelha operária vista de cima" />
+                      <p className="font-display mt-3 text-center text-[14px] italic text-tinta-suave">1. a operária</p>
+                    </div>
+                    <div>
+                      <Colmeia className="w-full text-tinta" titulo="Ilustração de colmeia em caixa sobre cavalete" />
+                      <p className="font-display mt-1 text-center text-[14px] italic text-tinta-suave">2. a caixa no apiário</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-4 gap-1 border-t border-dashed border-fio pt-5">
+                    {FLORACOES.map((f, k) => {
+                      const Ramo = FLORADA_ILUSTRACAO[f.id];
+                      return (
+                        <div key={f.id} className="text-center">
+                          <Ramo className="mx-auto h-[70px] w-auto text-terra md:h-[84px]" />
+                          <p className="font-display mt-1 text-[12.5px] leading-tight italic text-tinta-suave md:text-[13.5px]">
+                            {k + 3}. {f.nome.toLowerCase()}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <figcaption className="mt-5 text-center text-[12.5px] tracking-[0.04em] text-tinta-suave/80">
+                    Da colmeia à florada: o que faz o mel de Cabo Verde
+                  </figcaption>
                 </figure>
               </Reveal>
-              <Reveal delay={200} className="absolute bottom-0 left-0 w-[50%]">
-                <figure className="rotate-[-3deg] overflow-hidden rounded-[4px] border border-fio bg-linho p-2 transition-transform duration-700 hover:rotate-0">
-                  <img src={IMG.pegador} alt="Pegador de madeira com mel escorrendo" loading="lazy" className="aspect-square w-full rounded-[2px] object-cover" />
-                </figure>
-              </Reveal>
-              <Reveal delay={350} className="absolute top-[38%] right-[-2%]">
-                <div className="fio-duplo flex h-28 w-28 rotate-[8deg] items-center justify-center rounded-full bg-mata text-center text-mel-claro md:h-32 md:w-32">
+              <Reveal delay={350} className="absolute -bottom-16 -left-1 md:-bottom-10 md:-left-8">
+                <div className="fio-duplo flex h-24 w-24 rotate-[8deg] items-center justify-center rounded-full bg-mata text-center text-mel-claro md:h-32 md:w-32">
                   <span className="font-display px-3 text-[16px] leading-tight italic">feito no<br />Sul de Minas</span>
                 </div>
               </Reveal>
@@ -379,8 +409,13 @@ export default function Home() {
                     <div className="text-tinta">
                       <p className="num text-center text-[12px] tracking-[0.12em] text-tinta-suave">Nº {String(i + 1).padStart(2, "0")}</p>
 
-                      <div className="relative mx-auto mt-4 mb-6 h-[132px] w-[114px]">
-                        <svg viewBox="0 0 130 150" className="absolute inset-0 h-full w-full" aria-hidden="true">
+                      <div className="relative mx-auto mt-3 mb-5 h-[150px] w-[150px]">
+                        {(() => {
+                          const Ramo = FLORADA_ILUSTRACAO[f.id];
+                          return <Ramo className="absolute inset-0 h-full w-[128px] text-terra" />;
+                        })()}
+                        {/* Potinho com o tom do mel, enchendo ao aparecer */}
+                        <svg viewBox="0 0 130 150" className="absolute right-0 bottom-0 h-[62px] w-[54px]" aria-hidden="true">
                           <defs>
                             <clipPath id={`hex-${f.id}`}>
                               <polygon points="65,4 126,39 126,111 65,146 4,111 4,39" />
@@ -403,7 +438,7 @@ export default function Home() {
                             />
                             <rect x="16" y="30" width="8" height="90" rx="4" fill="#fff" opacity=".22" />
                           </g>
-                          <polygon points="65,4 126,39 126,111 65,146 4,111 4,39" fill="none" stroke={f.cor} strokeOpacity=".45" strokeWidth="1.5" />
+                          <polygon points="65,4 126,39 126,111 65,146 4,111 4,39" fill="none" stroke={f.cor} strokeOpacity=".7" strokeWidth="4" />
                         </svg>
                       </div>
 
@@ -483,6 +518,9 @@ export default function Home() {
 
       {/* ═════════ RODAPÉ ═════════ */}
       <footer className="bg-tinta text-linho/70">
+        <Reveal className="pointer-events-none text-mel-claro/20">
+          <Paisagem className="h-auto w-full" />
+        </Reveal>
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-10">
           <div>
             <div className="flex items-center gap-3">
