@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties, ReactNode } from "react";
+import Link from "next/link";
 import SiteHeader from "../src/components/SiteHeader";
 import Reveal from "../src/components/Reveal";
 import VideoInstitucional from "../src/components/VideoInstitucional";
@@ -11,7 +12,7 @@ import { Abelha, Colmeia, FLORADA_ILUSTRACAO, Paisagem } from "../src/components
 import { CONTATO, FLORACOES, NAV, PRODUTORES, whatsappLink } from "../src/content";
 
 const IMG = {
-  hero: "https://images.unsplash.com/photo-1498936178812-4b2e558d2937?q=80&w=2070&auto=format&fit=crop",
+  hero: "https://images.unsplash.com/photo-1498936178812-4b2e558d2937?q=70&w=1800&auto=format&fit=crop",
 };
 
 /* ───────────── Pequenos blocos reutilizáveis ───────────── */
@@ -553,7 +554,12 @@ export default function Home() {
         </div>
         <div className="border-t border-linho/10">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-5 py-6 text-[13px] md:flex-row md:px-10">
-            <span>© 2026 Associação dos Apicultores de Cabo Verde</span>
+            <span>
+              © 2026 Associação dos Apicultores de Cabo Verde ·{" "}
+              <Link href="/privacidade" className="underline decoration-linho/30 underline-offset-4 transition-colors hover:text-mel-claro">
+                Política de privacidade
+              </Link>
+            </span>
             <span>Desenvolvido por <strong className="font-normal text-mel-claro">Luiz Felipe Silva</strong></span>
           </div>
         </div>

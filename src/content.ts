@@ -1,6 +1,15 @@
 // Conteúdo editável da landing page.
 // Troque aqui textos, contatos, produtores e o vídeo sem mexer no layout.
 
+// Endereço público do site (usado em SEO, sitemap e imagem de compartilhamento).
+// Ao ganhar domínio próprio, troque aqui.
+export const SITE = {
+  url: "https://template-mel-caboverde.vercel.app",
+  nome: "Associação dos Apicultores de Cabo Verde",
+  descricao:
+    "Mel puro, com origem mapeada, direto dos apiários de Cabo Verde (MG). Conheça os produtores, as florações e o mapeamento de apiários feito com o IFSULDEMINAS e o GEGAM.",
+};
+
 export const CONTATO = {
   whatsapp: "", // ex.: "5535999999999" (só números, com DDI 55)
   email: "",

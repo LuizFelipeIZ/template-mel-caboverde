@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Young_Serif } from "next/font/google";
 import "./globals.css";
+import { SITE } from "../src/content";
 
 // Títulos: serifa encorpada de traço antigo — lembra almanaque rural e rótulo
 // de mercearia, longe da serifa editorial fina que virou padrão de site gerado.
@@ -19,14 +20,36 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Associação dos Apicultores de Cabo Verde · Sul de Minas",
-  description:
-    "Mel puro, com origem mapeada, direto dos apiários de Cabo Verde (MG). Conheça os produtores, as florações e o mapeamento de apiários feito com o IFSULDEMINAS e o GEGAM.",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.nome} · Sul de Minas`,
+    template: `%s · ${SITE.nome}`,
+  },
+  description: SITE.descricao,
+  keywords: [
+    "mel",
+    "mel puro",
+    "apicultores",
+    "Cabo Verde MG",
+    "Sul de Minas",
+    "mel silvestre",
+    "própolis",
+    "IFSULDEMINAS",
+    "apiários",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Associação dos Apicultores de Cabo Verde",
+    title: SITE.nome,
     description: "Mel com endereço: produtores, florações e apiários mapeados no Sul de Minas.",
+    url: "/",
+    siteName: SITE.nome,
     locale: "pt_BR",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.nome,
+    description: "Mel com endereço: produtores, florações e apiários mapeados no Sul de Minas.",
   },
 };
 

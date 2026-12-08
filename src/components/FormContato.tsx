@@ -11,28 +11,46 @@ const PERFIS = [
   "Instituição ou parceiro",
 ];
 
+const LIMITE = { nome: 80, mensagem: 1000 };
+
+type Erros = { nome?: string; perfil?: string };
+
 /**
  * Sem backend: monta a mensagem e abre o WhatsApp (ou e-mail) da associação.
+ * Como nada é enviado a um servidor, não há endpoint para robôs de spam atacarem.
+ * A validação aponta o erro no próprio campo e leva o foco até ele.
  */
 export default function FormContato() {
   const [perfil, setPerfil] = useState("");
+  const [erros, setErros] = useState<Erros>({});
   const [aviso, setAviso] = useState("");
 
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const dados = new FormData(e.currentTarget);
-    const nome = String(dados.get("nome") || "").trim();
-    const msg = String(dados.get("mensagem") || "").trim();
-    if (!nome) return setAviso("Conte pra gente o seu nome.");
-    if (!perfil) return setAviso("Escolha uma opção em “Você é…”.");
+    const form = e.currentTarget;
+    const dados = new FormData(form);
+    const nome = String(dados.get("nome") || "").replace(/\s+/g, " ").trim();
+    const msg = String(dados.get("mensagem") || "").trim().slice(0, LIMITE.mensagem);
+
+    const novos: Erros = {};
+    if (nome.length < 2) novos.nome = "Conte pra gente o seu nome.";
+    if (!perfil) novos.perfil = "Escolha uma opção.";
+    setErros(novos);
+
+    const primeiro = Object.keys(novos)[0];
+    if (primeiro) {
+      setAviso("Confira o campo destacado.");
+      form.querySelector<HTMLElement>(`[data-campo="${primeiro}"]`)?.focus();
+      return;
+    }
 
     const texto = `Olá! Sou ${nome}. ${perfil}.${msg ? `\n\n${msg}` : ""}`;
     if (CONTATO.whatsapp) {
       window.open(`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-      setAviso("");
+      setAviso("Abrimos o WhatsApp com a sua mensagem pronta.");
     } else if (CONTATO.email) {
       window.location.href = `mailto:${CONTATO.email}?subject=${encodeURIComponent("Contato pelo site")}&body=${encodeURIComponent(texto)}`;
-      setAviso("");
+      setAviso("Abrimos o seu e-mail com a mensagem pronta.");
     } else {
       setAviso("Canal de contato ainda não configurado. Em breve!");
     }
@@ -46,14 +64,46 @@ export default function FormContato() {
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="mb-2 block text-[13px] font-medium text-tinta-suave">Seu nome</span>
-          <input name="nome" autoComplete="name" className="campo" placeholder="Como podemos te chamar?" />
+          <input
+            name="nome"
+            autoComplete="name"
+            maxLength={LIMITE.nome}
+            required
+            data-campo="nome"
+            aria-invalid={erros.nome ? true : undefined}
+            aria-describedby={erros.nome ? "erro-nome" : undefined}
+            onChange={() => erros.nome && setErros((x) => ({ ...x, nome: undefined }))}
+            className="campo"
+            placeholder="Como podemos te chamar?"
+          />
+          {erros.nome && (
+            <span id="erro-nome" className="erro-campo">
+              {erros.nome}
+            </span>
+          )}
         </label>
-        <Selecao label="Você é…" name="perfil" opcoes={PERFIS} valor={perfil} onChange={setPerfil} />
+        <Selecao
+          label="Você é…"
+          name="perfil"
+          opcoes={PERFIS}
+          valor={perfil}
+          erro={erros.perfil}
+          onChange={(v) => {
+            setPerfil(v);
+            setErros((x) => ({ ...x, perfil: undefined }));
+          }}
+        />
       </div>
 
       <label className="mt-5 block">
         <span className="mb-2 block text-[13px] font-medium text-tinta-suave">Mensagem (opcional)</span>
-        <textarea name="mensagem" rows={4} className="campo resize-none" placeholder="Florada preferida, quantidade, cidade…" />
+        <textarea
+          name="mensagem"
+          rows={4}
+          maxLength={LIMITE.mensagem}
+          className="campo resize-none"
+          placeholder="Florada preferida, quantidade, cidade…"
+        />
       </label>
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4">

@@ -9,13 +9,14 @@ type Props = {
   placeholder?: string;
   valor: string;
   onChange: (v: string) => void;
+  erro?: string;
 };
 
 /**
  * Select autoral: botão + listbox acessível (teclado, Esc, clique fora),
  * com chevron próprio, foco âmbar e menu no mesmo papel/fio do restante do site.
  */
-export default function Selecao({ label, name, opcoes, placeholder = "Selecione", valor, onChange }: Props) {
+export default function Selecao({ label, name, opcoes, placeholder = "Selecione", valor, onChange, erro }: Props) {
   const id = useId();
   const [aberto, setAberto] = useState(false);
   const [ativo, setAtivo] = useState(0);
@@ -75,11 +76,14 @@ export default function Selecao({ label, name, opcoes, placeholder = "Selecione"
         aria-expanded={aberto}
         aria-labelledby={`${id}-label ${id}-valor`}
         aria-controls={`${id}-lista`}
+        data-erro={erro ? true : undefined}
+        aria-describedby={erro ? `${id}-erro` : undefined}
+        data-campo={name}
         onClick={() => (aberto ? setAberto(false) : abrir())}
         onKeyDown={onKey}
         className="campo flex items-center justify-between text-left"
       >
-        <span id={`${id}-valor`} className={valor ? "" : "text-[#9a8669]"}>
+        <span id={`${id}-valor`} className={valor ? "" : "text-[#7d6a50]"}>
           {valor || placeholder}
         </span>
         <svg
@@ -125,6 +129,11 @@ export default function Selecao({ label, name, opcoes, placeholder = "Selecione"
           );
         })}
       </ul>
+      {erro && (
+        <span id={`${id}-erro`} className="erro-campo">
+          {erro}
+        </span>
+      )}
     </div>
   );
 }
