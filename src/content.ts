@@ -96,7 +96,43 @@ export const FLORACOES: Floracao[] = [
   },
 ];
 
-export const PRODUTORES = [
+// Catálogo de cada produtor: o que sai da colmeia além do mel de uma florada.
+// Cada produto tem uma categoria (define o desenho e o filtro), as embalagens
+// disponíveis e, se for mel, a florada. "sazonal" marca o que depende da época.
+export type CategoriaProduto = "mel" | "favo" | "propolis" | "polen" | "cera" | "derivados";
+
+export const CATEGORIAS: Record<CategoriaProduto, string> = {
+  mel: "Mel",
+  favo: "Favo",
+  propolis: "Própolis",
+  polen: "Pólen",
+  cera: "Cera",
+  derivados: "Derivados",
+};
+
+export type Produto = {
+  nome: string;
+  categoria: CategoriaProduto;
+  embalagens: string[];
+  floracao?: string; // id de FLORACOES, quando for mel
+  nota?: string;
+  sazonal?: boolean;
+};
+
+export type Produtor = {
+  nome: string;
+  local: string;
+  cidade: string;
+  floracao: string;
+  desde: string;
+  desc: string;
+  imagem: string;
+  produtos: Produto[];
+};
+
+// ATENÇÃO: os produtos abaixo são exemplos para demonstrar o catálogo.
+// Substitua pela lista real de cada produtor antes de divulgar.
+export const PRODUTORES: Produtor[] = [
   {
     nome: "Família Carvalho",
     local: "Sítio Alto da Serra",
@@ -106,6 +142,13 @@ export const PRODUTORES = [
     desc: "Manejo orgânico e colheita seletiva por floração, respeitando o tempo de cada colmeia.",
     imagem:
       "https://images.unsplash.com/photo-1568526381923-caf3fd520382?q=80&w=900&auto=format&fit=crop",
+    produtos: [
+      { nome: "Mel silvestre", categoria: "mel", floracao: "silvestre", embalagens: ["Bisnaga 250 g", "Pote 500 g", "Pote 1 kg"] },
+      { nome: "Mel em favo", categoria: "favo", embalagens: ["Caixinha 300 g"], nota: "Pedaço do quadro, do jeito que sai da colmeia.", sazonal: true },
+      { nome: "Extrato de própolis", categoria: "propolis", embalagens: ["Frasco 30 ml"] },
+      { nome: "Pólen apícola desidratado", categoria: "polen", embalagens: ["Pote 100 g"] },
+      { nome: "Vela de cera pura", categoria: "cera", embalagens: ["Unidade"], nota: "Enrolada à mão com lâmina de cera do próprio apiário." },
+    ],
   },
   {
     nome: "Apiário Ouro Verde",
@@ -116,6 +159,13 @@ export const PRODUTORES = [
     desc: "Apiários distribuídos entre mata nativa preservada e áreas de cultivo.",
     imagem:
       "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?q=80&w=900&auto=format&fit=crop",
+    produtos: [
+      { nome: "Mel de eucalipto", categoria: "mel", floracao: "eucalipto", embalagens: ["Bisnaga 250 g", "Pote 500 g"] },
+      { nome: "Mel silvestre", categoria: "mel", floracao: "silvestre", embalagens: ["Pote 500 g"] },
+      { nome: "Extrato de própolis", categoria: "propolis", embalagens: ["Frasco 30 ml"] },
+      { nome: "Cera bruta", categoria: "cera", embalagens: ["Barra 500 g"], nota: "Para artesanato, velas e cosméticos." },
+      { nome: "Sabonete de mel e própolis", categoria: "derivados", embalagens: ["Unidade 90 g"] },
+    ],
   },
   {
     nome: "João Batista & Filhos",
@@ -126,6 +176,13 @@ export const PRODUTORES = [
     desc: "Mel silvestre e de florada de eucalipto, com apiários fixos e manejo passado de pai para filho.",
     imagem:
       "https://images.unsplash.com/photo-1471943311424-646960669fbc?q=80&w=900&auto=format&fit=crop",
+    produtos: [
+      { nome: "Mel de laranjeira", categoria: "mel", floracao: "laranjeira", embalagens: ["Bisnaga 250 g", "Pote 500 g", "Pote 1 kg"] },
+      { nome: "Mel silvestre", categoria: "mel", floracao: "silvestre", embalagens: ["Pote 500 g"] },
+      { nome: "Mel cremoso", categoria: "mel", floracao: "laranjeira", embalagens: ["Pote 300 g"], nota: "Cristalizado de forma controlada, fica macio como manteiga." },
+      { nome: "Mel em favo", categoria: "favo", embalagens: ["Caixinha 300 g"], sazonal: true },
+      { nome: "Hidromel artesanal", categoria: "derivados", embalagens: ["Garrafa 500 ml"] },
+    ],
   },
 ];
 

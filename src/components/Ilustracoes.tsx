@@ -258,3 +258,86 @@ export function Paisagem({ className, titulo }: Svg) {
     </Base>
   );
 }
+
+/* ───────────── Produtos da colmeia (ícones de catálogo) ───────────── */
+const hexD = (cx: number, cy: number, r = 3.4) => {
+  const h = r * 0.866;
+  return `M${cx - r} ${cy} L${cx - r / 2} ${cy - h} L${cx + r / 2} ${cy - h} L${cx + r} ${cy} L${cx + r / 2} ${cy + h} L${cx - r / 2} ${cy + h} Z`;
+};
+
+const PRODUTO_TRACOS: Record<string, ReactNode> = {
+  // pote de mel com rótulo e escorrido na tampa
+  mel: (
+    <>
+      <L d="M15 9 h18 v6 h-18 Z" />
+      <L d="M14 18 h20 c2 0 3 2 3 4 v15 c0 3 -2 5 -5 5 h-16 c-3 0 -5 -2 -5 -5 v-15 c0 -2 1 -4 3 -4 Z" td={150} />
+      <L d="M16 15 v3 M32 15 v3" td={250} />
+      <L d="M17 25 h14 v10 h-14 Z" td={400} />
+      <L d="M20 28.5 h8 M20 31.5 h5" td={600} w={0.9} />
+      <L d="M21 15 c0 2.5 1.6 2.6 1.6 4.6 c0 1.2 -1.6 1.2 -1.6 0" td={700} w={0.9} />
+    </>
+  ),
+  // quadro de favo com alvéolos
+  favo: (
+    <>
+      <L d="M5 10 h38 M9 10 v30 h30 v-30" />
+      {[
+        [15, 19], [21.5, 22.5], [28, 19], [34.5, 22.5],
+        [15, 26], [21.5, 29.5], [28, 26], [34.5, 29.5],
+        [15, 33], [28, 33],
+      ].map(([x, y], i) => (
+        <L key={i} d={hexD(x - 1.5, y)} td={200 + i * 60} w={0.9} />
+      ))}
+    </>
+  ),
+  // frasco conta-gotas de própolis
+  propolis: (
+    <>
+      <L d="M21 12 v-5 c0 -2.5 6 -2.5 6 0 v5" />
+      <L d="M19 12 h10 v4 h-10 Z" td={150} />
+      <L d="M18 16 h12 l2 4 v18 c0 2 -1 3 -3 3 h-10 c-2 0 -3 -1 -3 -3 v-18 Z" td={250} />
+      <L d="M19 26 h10 v8 h-10 Z" td={450} w={0.9} />
+      <L d="M39 27 c-2 3 -3 4.5 -3 6 a3 3 0 0 0 6 0 c0 -1.5 -1 -3 -3 -6 Z" td={650} />
+    </>
+  ),
+  // tigela com grãos de pólen
+  polen: (
+    <>
+      <L d="M7 27 h34 c0 8 -7 13 -17 13 s-17 -5 -17 -13 Z" />
+      <L d="M18 40 l-1 3 h14 l-1 -3" td={150} />
+      {[
+        [14, 24], [19, 23], [24, 22], [29, 23], [34, 24],
+        [16.5, 20], [21.5, 19], [26.5, 19], [31.5, 20], [19, 16], [24, 15.5], [29, 16],
+      ].map(([x, y], i) => (
+        <L key={i} d={`M${x - 2} ${y} a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0`} td={300 + i * 50} w={0.9} />
+      ))}
+    </>
+  ),
+  // vela de cera enrolada
+  cera: (
+    <>
+      <L d="M24 6 c-3 4 -3.5 7 0 8.5 c3.5 -1.5 3 -4.5 0 -8.5 Z" />
+      <L d="M24 14.5 v3.5" td={150} />
+      <L d="M18 18 h12 v23 h-12 Z" td={250} />
+      <L d="M18 23 l12 3 M18 29 l12 3 M18 35 l12 3" td={450} w={0.9} />
+      <L d="M12 41 h24" td={600} />
+    </>
+  ),
+  // garrafa de hidromel / derivados
+  derivados: (
+    <>
+      <L d="M21 4 h6 v3 h-6 Z" />
+      <L d="M21 7 v7 l-4 6 v19 c0 2 1 3 3 3 h8 c2 0 3 -1 3 -3 v-19 l-4 -6 v-7" td={150} />
+      <L d="M18 26 h12 v9 h-12 Z" td={400} w={0.9} />
+      <L d={hexD(24, 30.5, 2.6)} td={600} w={0.9} />
+    </>
+  ),
+};
+
+export function IconeProduto({ categoria, className }: Svg & { categoria: string }) {
+  return (
+    <Base viewBox="0 0 48 48" className={className} w={1.3}>
+      {PRODUTO_TRACOS[categoria] ?? PRODUTO_TRACOS.mel}
+    </Base>
+  );
+}

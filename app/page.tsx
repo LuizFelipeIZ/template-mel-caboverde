@@ -5,6 +5,7 @@ import Reveal from "../src/components/Reveal";
 import VideoInstitucional from "../src/components/VideoInstitucional";
 import MapaInterativo from "../src/components/MapaInterativo";
 import FormContato from "../src/components/FormContato";
+import CatalogoProdutor from "../src/components/CatalogoProdutor";
 import Logo from "../src/components/Logo";
 import { Abelha, Colmeia, FLORADA_ILUSTRACAO, Paisagem } from "../src/components/Ilustracoes";
 import { CONTATO, FLORACOES, NAV, PRODUTORES, whatsappLink } from "../src/content";
@@ -321,6 +322,7 @@ export default function Home() {
                           </svg>
                         </a>
                       </div>
+                      <CatalogoProdutor produtor={p} />
                     </article>
                   </Reveal>
                 );
