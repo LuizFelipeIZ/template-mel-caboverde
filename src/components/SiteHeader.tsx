@@ -56,7 +56,7 @@ export default function SiteHeader() {
           <Logo className="h-9 w-9 transition-transform duration-500 group-hover:rotate-[30deg]" />
           <span className={`leading-none transition-colors ${claro ? "text-tinta" : "text-linho"}`}>
             <span className="font-display block text-[17px] font-semibold md:text-[19px]">Apicultores</span>
-            <span className={`font-display block text-[13px] italic ${claro ? "text-ambar" : "text-mel-claro"}`}>
+            <span className={`font-sans block text-[13px] italic ${claro ? "text-ambar" : "text-mel-claro"}`}>
               Cabo Verde · MG
             </span>
           </span>

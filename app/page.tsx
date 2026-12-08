@@ -15,12 +15,11 @@ const IMG = {
 
 /* ───────────── Pequenos blocos reutilizáveis ───────────── */
 
-/** Rótulo de seção em itálico serifado, com numeração editorial. */
-function Rotulo({ n, children, claro = false }: { n: string; children: ReactNode; claro?: boolean }) {
+/** Rótulo de seção: favinho desenhado + nome da seção. */
+function Rotulo({ children, claro = false }: { children: ReactNode; claro?: boolean }) {
   return (
-    <p className={`rotulo flex items-baseline gap-3 ${claro ? "text-mel-claro" : "text-ambar"}`}>
-      <span className="num not-italic text-[13px] tracking-wide opacity-80">Nº {n}</span>
-      <span className="h-px w-8 translate-y-[-4px] bg-current opacity-40" />
+    <p className={`rotulo flex items-center gap-2.5 ${claro ? "text-mel-claro" : "text-ambar"}`}>
+      <Favo className="h-3.5 w-3.5" />
       <span>{children}</span>
     </p>
   );
@@ -82,7 +81,7 @@ export default function Home() {
           </Reveal>
 
           <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pt-32 pb-[23vw] md:px-10 lg:pb-[17vw]">
-            <p className="font-display mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-[16px] italic text-mel-claro">
+            <p className="font-sans mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-[16px] italic text-mel-claro">
               <span className="num not-italic text-[13px] tracking-[0.08em]">21°28′S — 46°23′W</span>
               <Favo className="text-mel-claro/70" />
               <span>Cabo Verde, Sul de Minas</span>
@@ -141,7 +140,7 @@ export default function Home() {
           <div className="marquee flex w-max gap-10 whitespace-nowrap">
             {Array.from({ length: 2 }).flatMap((_, k) =>
               ["Silvestre", "Eucalipto", "Laranjeira", "Cipó-uva", "Produção familiar", "Origem mapeada", "Sul de Minas"].map((t) => (
-                <span key={`${k}-${t}`} className="font-display flex items-center gap-10 text-[24px] tracking-[-0.02em] italic md:text-[30px]">
+                <span key={`${k}-${t}`} className="font-display flex items-center gap-10 text-[24px] md:text-[30px]">
                   {t}
                   <Favo className="text-tinta/60" />
                 </span>
@@ -154,7 +153,7 @@ export default function Home() {
         <section id="associacao" className="grao relative overflow-hidden py-24 md:py-36">
           <div className="relative mx-auto grid max-w-7xl gap-16 px-5 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
             <div>
-              <Reveal><Rotulo n="01">A associação</Rotulo></Reveal>
+              <Reveal><Rotulo>A associação</Rotulo></Reveal>
               <Reveal delay={100}>
                 <h2 className="titulo-lg mt-6">
                   Antes do mel, existe <em className="text-ambar">gente</em>, mata e paciência.
@@ -196,17 +195,17 @@ export default function Home() {
                 <figure className="fio-duplo relative rounded-[6px] border border-fio bg-linho px-6 pt-7 pb-6 text-terra md:px-10 md:pt-9">
                   <div className="flex items-baseline justify-between border-b border-fio pb-3">
                     <span className="rotulo text-ambar">Prancha I</span>
-                    <span className="font-display text-[15px] text-tinta-suave italic">Apis mellifera</span>
+                    <span className="font-sans text-[15px] text-tinta-suave italic">Apis mellifera</span>
                   </div>
 
                   <div className="mt-6 grid grid-cols-[1fr_1.15fr] items-end gap-4 md:gap-8">
                     <div>
                       <Abelha className="w-full text-tinta" titulo="Ilustração de abelha operária vista de cima" />
-                      <p className="font-display mt-3 text-center text-[14px] italic text-tinta-suave">1. a operária</p>
+                      <p className="font-sans mt-3 text-center text-[14px] italic text-tinta-suave">1. a operária</p>
                     </div>
                     <div>
                       <Colmeia className="w-full text-tinta" titulo="Ilustração de colmeia em caixa sobre cavalete" />
-                      <p className="font-display mt-1 text-center text-[14px] italic text-tinta-suave">2. a caixa no apiário</p>
+                      <p className="font-sans mt-1 text-center text-[14px] italic text-tinta-suave">2. a caixa no apiário</p>
                     </div>
                   </div>
 
@@ -216,7 +215,7 @@ export default function Home() {
                       return (
                         <div key={f.id} className="text-center">
                           <Ramo className="mx-auto h-[70px] w-auto text-terra md:h-[84px]" />
-                          <p className="font-display mt-1 text-[12.5px] leading-tight italic text-tinta-suave md:text-[13.5px]">
+                          <p className="font-sans mt-1 text-[12.5px] leading-tight italic text-tinta-suave md:text-[13.5px]">
                             {k + 3}. {f.nome.toLowerCase()}
                           </p>
                         </div>
@@ -231,7 +230,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={350} className="absolute -bottom-16 -left-1 md:-bottom-10 md:-left-8">
                 <div className="fio-duplo flex h-24 w-24 rotate-[8deg] items-center justify-center rounded-full bg-mata text-center text-mel-claro md:h-32 md:w-32">
-                  <span className="font-display px-3 text-[16px] leading-tight italic">feito no<br />Sul de Minas</span>
+                  <span className="font-display px-3 text-[15px] leading-tight">feito no<br />Sul de Minas</span>
                 </div>
               </Reveal>
             </div>
@@ -244,7 +243,7 @@ export default function Home() {
           <div className="relative mx-auto max-w-6xl px-5 md:px-10">
             <div className="mb-12 grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
               <div>
-                <Reveal><Rotulo n="02" claro>Vídeo institucional</Rotulo></Reveal>
+                <Reveal><Rotulo claro>Vídeo institucional</Rotulo></Reveal>
                 <Reveal delay={100}>
                   <h2 className="titulo-lg mt-6">
                     Veja de perto quem faz o <em className="text-mel">nosso mel</em>.
@@ -269,7 +268,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-5 md:px-10">
             <div className="mb-16 flex flex-col justify-between gap-6 border-b border-fio pb-10 md:flex-row md:items-end">
               <div className="max-w-2xl">
-                <Reveal><Rotulo n="03">Produtores locais</Rotulo></Reveal>
+                <Reveal><Rotulo>Produtores locais</Rotulo></Reveal>
                 <Reveal delay={100}>
                   <h2 className="titulo-lg mt-6">
                     As mãos por trás <br className="hidden md:block" />de cada <em className="text-ambar">colheita</em>.
@@ -335,7 +334,7 @@ export default function Home() {
           <div className="favo pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <div>
-              <Reveal><Rotulo n="04" claro>Projeto de mapeamento</Rotulo></Reveal>
+              <Reveal><Rotulo claro>Projeto de mapeamento</Rotulo></Reveal>
               <Reveal delay={100}>
                 <h2 className="titulo-lg mt-6">
                   A origem do mel, <em className="text-mel">no mapa</em>.
@@ -357,7 +356,7 @@ export default function Home() {
                   ["Origem", "Mel, produtor e florada ficam ligados num mapa aberto ao público."],
                 ].map(([t, d], k) => (
                   <Reveal as="li" key={t} delay={250 + k * 120} className="group flex gap-5 border-t border-linho/12 py-5">
-                    <span className="font-display num text-[22px] leading-none italic text-mel-claro/80">{k + 1}.</span>
+                    <span className="font-display num text-[22px] leading-none text-mel-claro/80">{k + 1}.</span>
                     <span>
                       <span className="titulo-md block text-[20px] transition-colors group-hover:text-mel-claro">{t}</span>
                       <span className="mt-1 block text-[14.5px] leading-relaxed text-linho/65">{d}</span>
@@ -377,7 +376,7 @@ export default function Home() {
 
             <Reveal delay={200}>
               <MapaInterativo />
-              <p className="font-display mt-4 text-[14px] italic text-linho/55">
+              <p className="font-sans mt-4 text-[14px] italic text-linho/55">
                 Toque nos pontos para ver o apiário; filtre pelas florações acima.
               </p>
             </Reveal>
@@ -388,7 +387,7 @@ export default function Home() {
         <section id="floracoes" className="grao relative overflow-hidden bg-cera py-24 md:py-36">
           <div className="relative mx-auto max-w-7xl px-5 md:px-10">
             <div className="mx-auto mb-16 flex max-w-2xl flex-col items-center text-center">
-              <Reveal><Rotulo n="05">Safra 2026</Rotulo></Reveal>
+              <Reveal><Rotulo>Safra 2026</Rotulo></Reveal>
               <Reveal delay={100}>
                 <h2 className="titulo-lg mt-6">
                   Cada florada, <em className="text-ambar">um mel</em>.
@@ -443,13 +442,13 @@ export default function Home() {
                       </div>
 
                       <h3 className="font-display text-center text-[30px] leading-none font-medium tracking-[-0.025em]">{f.nome}</h3>
-                      <p className="font-display mt-1 text-center text-[14px] italic text-ambar">mel de florada</p>
+                      <p className="font-sans mt-1 text-center text-[14px] italic text-ambar">mel de florada</p>
                       <p className="mt-4 text-center text-[14.5px] leading-relaxed text-tinta-suave">{f.nota}</p>
 
                       <dl className="mt-6 space-y-2.5 border-t border-dashed border-fio pt-5">
                         {f.perfil.map((p) => (
                           <div key={p.label} className="grid grid-cols-[88px_1fr] items-center gap-3">
-                            <dt className="font-display text-[13.5px] italic text-tinta-suave">{p.label}</dt>
+                            <dt className="font-sans text-[13.5px] italic text-tinta-suave">{p.label}</dt>
                             <dd className="h-[3px] overflow-hidden rounded-[1px] bg-areia">
                               <span
                                 className="barra block h-full"
@@ -472,7 +471,7 @@ export default function Home() {
           <div className="pointer-events-none absolute -right-40 -bottom-40 h-[520px] w-[520px] rounded-full bg-mel/20 blur-[120px]" />
           <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
             <div>
-              <Reveal><Rotulo n="06" claro>Vamos conversar</Rotulo></Reveal>
+              <Reveal><Rotulo claro>Vamos conversar</Rotulo></Reveal>
               <Reveal delay={100}>
                 <h2 className="titulo-lg mt-6 max-w-xl">
                   Prove o mel de quem <em className="text-mel-claro">conhece a flor</em>.

@@ -7,7 +7,7 @@ import { FLORACOES } from "../content";
 const MapaOrigem = dynamic(() => import("./MapaOrigem"), {
   ssr: false,
   loading: () => (
-    <div className="favo flex h-[380px] w-full items-center justify-center rounded-[8px] border border-mel/25 bg-mata-escuro font-display text-[16px] italic text-mel-claro md:h-[520px]">
+    <div className="favo flex h-[380px] w-full items-center justify-center rounded-[8px] border border-mel/25 bg-mata-escuro font-sans text-[16px] italic text-mel-claro md:h-[520px]">
       <span className="animate-pulse">Carregando apiários…</span>
     </div>
   ),

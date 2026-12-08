@@ -72,7 +72,7 @@ export default function MapaOrigem({ ativo }: { ativo: string | null }) {
               }}
             >
               <Tooltip direction="top" offset={[0, -10]} opacity={1} className="tooltip-apiario">
-                <span style={{ color: cor }} className="block font-display text-[13px] italic">
+                <span style={{ color: cor }} className="block font-sans text-[13px] italic">
                   {nomeDe(p.floracao)}
                 </span>
                 <span className="block text-[14px] font-semibold">{p.nome}</span>
@@ -86,7 +86,7 @@ export default function MapaOrigem({ ativo }: { ativo: string | null }) {
         })}
       </MapContainer>
 
-      <div className="pointer-events-none absolute right-4 bottom-8 z-[500] rounded-[4px] border border-mel/25 bg-mata-escuro/85 px-3 py-1.5 font-display text-[13px] italic text-mel-claro">
+      <div className="pointer-events-none absolute right-4 bottom-8 z-[500] rounded-[4px] border border-mel/25 bg-mata-escuro/85 px-3 py-1.5 font-sans text-[13px] italic text-mel-claro">
         {APIARIOS.length} apiários · amostra
       </div>
     </div>

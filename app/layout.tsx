@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { DM_Sans, Young_Serif } from "next/font/google";
 import "./globals.css";
 
-// Títulos: serifa editorial com eixos de "maciez" e "wonk" (itálico com personalidade,
-// lembra rótulo impresso em tipografia). Usada em vários pesos e no itálico de destaque.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
-  style: ["normal", "italic"],
+// Títulos: serifa encorpada de traço antigo — lembra almanaque rural e rótulo
+// de mercearia, longe da serifa editorial fina que virou padrão de site gerado.
+const youngSerif = Young_Serif({
+  variable: "--font-young-serif",
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
 });
 
-// Texto corrido: sans humanista, discreta e leve para leitura no celular.
+// Texto corrido e rótulos: sans humanista, discreta e leve para leitura no celular.
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   axes: ["opsz"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${fraunces.variable} ${dmSans.variable} antialiased`}>
+    <html lang="pt-BR" className={`${youngSerif.variable} ${dmSans.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

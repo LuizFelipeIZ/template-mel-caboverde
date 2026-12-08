@@ -62,7 +62,7 @@ export default function VideoInstitucional() {
               <span key={c} className={`absolute h-6 w-6 border-mel-claro/70 md:h-9 md:w-9 ${c}`} />
             ))}
 
-            <span className="absolute top-5 left-6 font-display text-[14px] italic text-mel-claro md:top-7 md:left-9 md:text-[16px]">
+            <span className="absolute top-5 left-6 font-sans text-[14px] italic text-mel-claro md:top-7 md:left-9 md:text-[16px]">
               Filme institucional · Cabo Verde, MG
             </span>
             {VIDEO.duracao && (
@@ -81,7 +81,7 @@ export default function VideoInstitucional() {
             <span className="absolute inset-x-6 bottom-5 flex items-end justify-end gap-4 sm:justify-between md:inset-x-9 md:bottom-8">
               <span className="font-display hidden text-[22px] sm:block leading-tight text-linho md:text-[40px]">{VIDEO.titulo}</span>
               {!disponivel && (
-                <span className="shrink-0 rounded-[4px] border border-mel-claro/40 bg-mata-escuro/70 px-3 py-1 font-display text-[14px] italic text-mel-claro">
+                <span className="shrink-0 rounded-[4px] border border-mel-claro/40 bg-mata-escuro/70 px-3 py-1 font-sans text-[14px] italic text-mel-claro">
                   Em breve
                 </span>
               )}
